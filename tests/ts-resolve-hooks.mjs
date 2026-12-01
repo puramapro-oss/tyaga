@@ -10,7 +10,7 @@ export async function resolve(specifier, context, next) {
       if (err?.code !== 'ERR_MODULE_NOT_FOUND') throw err;
       for (const suffix of ['.ts', '/index.ts']) {
         const candidate = new URL(specifier + suffix, context.parentURL);
-        if (existsSync(new URL(candidate).pathname)) {
+        if (existsSync(candidate)) {
           return next(candidate.href, context);
         }
       }
